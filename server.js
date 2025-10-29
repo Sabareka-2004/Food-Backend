@@ -6,74 +6,61 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-
-var books = [
-    {id:1,name:"Java",qty:1},
+var foods = [
+    { id: 1, name: "Pizza", qty: 5 },
 ];
 
-app.get("/",(req,res)=>{
- res.send("Hello World");
+app.get("/", (req, res) => {
+    res.send("Food Management Server Running...");
 });
 
-
-app.get("/books",(req,res)=>{
-    res.json(books);
-})
-app.get("/books/:bid",(req,res)=>{
-
-    const id = parseInt(req.params.bid);
-    const book = books.find((b1)=>b1.id==id);
-
-    if(book){
-        res.json(book);
-    }else{
-        res.status(404).json({msg:"Book not found"});
-    }
-    
-})
-
-
-app.post("/books",(req,res)=>{
-    const {id,name,qty}=req.body;
-    const newBook = {id,name,qty};
-    
-    books.push(newBook);
-    res.json({book:newBook,msg:"Book added successfully"});
-    
+app.get("/foods", (req, res) => {
+    res.json(foods);
 });
 
-app.put("/books/:bid",(req,res)=>{
-    const id = parseInt(req.params.bid);
-    
-    const {name} = req.body;
-    
-    const bookIndex = books.findIndex((b1)=> b1.id == id);
-    
-    if(bookIndex != -1){
-        books[bookIndex] = {...books[bookIndex],name};
-        res.json({updatedBook:books[bookIndex],msg:"Book updated successfully"});
-    }else{
-        res.status(404).json({msg:"Book not found"});
-        
-    }
+app.get("/foods/:fid", (req, res) => {
+    const id = parseInt(req.params.fid);
+    const food = foods.find((f1) => f1.id == id);
+
+    if (food) {
+        res.json(food);
+    } else {
+        res.status(404).json({ msg: "Food item not found" });
+    }
 });
 
-app.delete("/books/:bid",(req,res)=>{
-    const id = parseInt(req.params.bid);
+app.post("/foods", (req, res) => {
+    const { id, name, qty } = req.body;
+    const newFood = { id, name, qty };
+    foods.push(newFood);
+    res.json({ food: newFood, msg: "Food item added successfully" });
+});
 
-    const bookIndex = books.findIndex((b1)=> b1.id == id);
-    
-     
-    if(bookIndex != -1){
-        books.splice(bookIndex,1);
-        res.json({msg:"Book deleted successfully"});
-    }else{
-        res.status(404).json({msg:"Book not found"});
-        
-    }
-})
+app.put("/foods/:fid", (req, res) => {
+    const id = parseInt(req.params.fid);
+    const { name } = req.body;
+    const foodIndex = foods.findIndex((f1) => f1.id == id);
 
+    if (foodIndex != -1) {
+        foods[foodIndex] = { ...foods[foodIndex], name };
+        res.json({ updatedFood: foods[foodIndex], msg: "Food item updated successfully" });
+    } else {
+        res.status(404).json({ msg: "Food item not found" });
+    }
+});
 
-app.listen(3000,(req,res)=>{
-console.log("Server Started at Port 3000");
+app.delete("/foods/:fid", (req, res) => {
+    const id = parseInt(req.params.fid);
+    const foodIndex = foods.findIndex((f1) => f1.id == id);
+
+    if (foodIndex != -1) {
+        foods.splice(foodIndex, 1);
+        res.json({ msg: "Food item deleted successfully" });
+    } else {
+        res.status(404).json({ msg: "Food item not found" });
+    }
+});
+
+app.listen(3000, () => {
+    console.log("Server started at port 3000");
 });
